@@ -1,3 +1,25 @@
+# Active rescue-media extension — 2026-12-14 (owner direction)
+
+Complete CopyMe and its verified reusable contracts before DiskChecker integration. Independent DiskChecker VHDX safety fixes may continue without waiting. The owner requires a self-contained bootable rescue environment for a failing active system disk, maximal practical Linux hardware coverage, and Windows PE acquisition as fallback. Read [Rescue Environment design](docs/RESCUE_ENVIRONMENT.md) for the full acceptance contract. No MCP or RCommander integration now; keep portable interfaces open for later optional research assistance.
+
+## Additional dependency-ordered tasks
+
+- [ ] CM-09 System disk planning: allow active source selection for offline plan only, safe hardware inventory and identity, no weakening of live disk protection. Depends on CM-01.
+- [ ] CM-10 Rescue Linux: reproducible minimal Debian-based candidate, broad kernel/firmware, self-contained TUI and offline boot, no internal automount/swap; evaluate alternatives if necessary. Depends on CM-06 capabilities; media build/VM work may start in parallel.
+- [ ] CM-11 Portable handoff: versioned plan, manifest, range map, journal and cross-OS identity; local protected metadata, untrusted input validation, fresh confirmation. Extend CM-04/05, not a duplicate format.
+- [ ] CM-12 USB builder: explicit device selection and overwrite confirmation, protection and fresh identity, verified image write and writable workspace, reusable manual rescue. Depends on CM-09/10/11.
+- [ ] CM-13 Boot: hybrid UEFI/BIOS media, one-time confirmed BootNext where supported, manual fallback/legacy MBR, Secure Boot and rollback acceptance. Depends on CM-12.
+- [ ] CM-14 Hardware compatibility: broad modules/firmware, controller inventory and versioned verified catalog, redistributable licensing. Start with CM-06/10.
+- [ ] CM-15 Driver import: offline removable media, ABI/architecture/dependencies/signature/provenance checks, rescan, diagnostics; optional explicitly authorized online lookup. No arbitrary privileged code execution. Depends on CM-14.
+- [ ] CM-16 Adaptive compatibility: supported transport fallback, slow safe reads, bounded retries/reconnect and temperature; reuse CM-03/04. No blind resets.
+- [ ] CM-17 Firmware access research: isolated BIOS/UEFI acquisition feasibility; exploratory non-blocking unless owner separately approves a supported implementation. Never promise universal access.
+- [ ] CM-18 Windows fallback: Windows/PE vendor driver capture to independent RAW/VHDX with identical manifest/journal; verify actual runtime, licensed local PE builder if necessary, cross-platform reconstruction. Depends on CM-03/04/05/11.
+- [ ] CM-19 Offline end-to-end acceptance: VM and owner-authorized hardware matrix, actual boot of migrated Windows with original disconnected, partial/corrupt/failure scenarios; complete applicable CM-08 gates and all supported rescue workflows before downstream integration. Record unsupported hardware honestly.
+
+CM-01 remains the first task. CM-08 is the baseline acceptance gate, not permission to release before CM-19. CM-17 research can be deferred with documented findings. Preserve existing plan and safety restrictions below.
+
+---
+
 # CopyMe implementation plan — 2026-12-14
 
 Owner-approved direction: finish the standalone migration tool and make its reusable capabilities available to [DiskChecker](https://github.com/afrowaveltd/DiskChecker) before its Avalonia 1.0 acceptance. CopyMe never needs DiskChecker. Integration is optional for standalone CopyMe; DiskChecker must not expose unverified capabilities as ready. See [DiskChecker plan](https://github.com/afrowaveltd/DiskChecker/blob/master/IMPLEMENTATION_PLAN.md). Existing CLI, safety policy and documented limitations remain authoritative until explicitly changed.

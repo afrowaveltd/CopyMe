@@ -1,3 +1,9 @@
+# Rescue extension handoff — 2026-12-14
+
+Read current plan amendment CM-09–19 and docs/RESCUE_ENVIRONMENT.md before implementing. Owner approved complete CopyMe first; active system disk selection is planning-only, rescue USB boots Linux TUI, one-time UEFI boot where supported/manual BIOS fallback, Windows PE capture when Linux cannot reach controller. No AI/MCP/RC dependency. First task still CM-01 baseline and safety regression; independent agent may design synthetic rescue media/VM tests or portable contract with DiskChecker. No physical writes, reboot or release authorized by this documentation change. Commit/push each verified slice and update evidence; carry all blockers forward.
+
+---
+
 # Development handoff — 2026-12-14
 
 Planning baseline: main `9c8608b11bde2bb54f60f255b725cc73eb826f1b`. Read AGENTS.md, IMPLEMENTATION_PLAN.md, IMPLEMENTATION_STATUS.md, README and docs/OMEZENI.md. Owner wants an RC-style autonomous, test-first workflow and reusable migration/rescue functionality for DiskChecker before first official Avalonia release.

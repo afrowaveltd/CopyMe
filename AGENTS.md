@@ -10,3 +10,7 @@ Read [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [IMPLEMENTATION_STATUS.md
 - CopyMe is the upstream standalone migration/rescue library. [DiskChecker](https://github.com/afrowaveltd/DiskChecker) is a downstream consumer only; no dependency on it in CopyMe, no circular references. Coordinate contract changes in both plans, use versioned/pinned dependencies and shared synthetic fixtures. Do not copy entire engines between repos.
 
 A sufficient prompt: **Follow AGENTS.md and continue the first dependency-ready task in IMPLEMENTATION_PLAN.md; reconcile status and DevelopmentHandoff.md, commit/push verified work and leave the next action.**
+
+## Rescue environment (owner direction 2026-12-14)
+
+Read [docs/RESCUE_ENVIRONMENT.md](docs/RESCUE_ENVIRONMENT.md). Linux-first, Windows/PE fallback; preserve source and recoverability before speed. Active system disk may be selected for offline planning only. Boot and USB creation require explicit authorization; protect the rescue media itself. No runtime AI/MCP or RCommander dependency; preserve versioned export/import interfaces for optional future external research. Never weaken physical safety guards or claim universal compatibility.
